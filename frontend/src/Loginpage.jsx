@@ -157,7 +157,7 @@ export default function LoginPage() {
             id="email"
             type="email"
             className="field-input"
-            placeholder="you@school.edu.gh"
+            placeholder="you@school.edu"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
