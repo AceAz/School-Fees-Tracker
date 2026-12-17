@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.jsx'
-import FeeTracker from './FeeTracker'
 
-import { Amplify } from "aws-amplify";
+import { Amplify } from 'aws-amplify'
 
 Amplify.configure({
   Auth: {
@@ -14,11 +14,14 @@ Amplify.configure({
       loginWith: { email: true },
     },
   },
-});
-console.log("Pool ID:", JSON.stringify(import.meta.env.VITE_COGNITO_USER_POOL_ID));
+})
+
+console.log('Pool ID:', JSON.stringify(import.meta.env.VITE_COGNITO_USER_POOL_ID))
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
-    <FeeTracker />
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>,
 )

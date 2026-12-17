@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./LoginPage.css";
-import { signIn, confirmSignIn, signOut } from "aws-amplify/auth";
+import { signIn, confirmSignIn, signOut, getCurrentUser } from "aws-amplify/auth";
+import FeeTracker from "./FeeTracker"; // Import the FeeTracker component
+
 
 // Simple email check: something@something.something
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//const [checkingSession, setCheckingSession] = useState(true);
 
 export default function LoginPage() {
   // Form values
@@ -17,7 +20,16 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
 
+  // On page load: ask Amplify if someone is already signed in
+  useEffect (() => {
+    getCurrentUser()
+      .then(() => setSignedIn(true))
+      .catch(() => {})
+      .finally(() => setCheckingSession(false));
+  }, []);
+  
   // Turns Cognito's error names into messages a teacher understands
   function friendlyError(err) {
     switch (err.name) {
@@ -86,21 +98,19 @@ export default function LoginPage() {
   }
   if (signedIn) {
     return (
-      <div style={{ padding: 40 }}>
-        <h2>Signed in </h2>
-        <button
-          onClick={async () => {
-            await signOut();
-            setSignedIn(false);
-            setNeedsNewPassword(false);
-            setPassword("");
-            setNewPassword("");
-          }}
-        >
-          Sign out
-        </button>
-      </div>
+      <FeeTracker 
+        onSignOut={async () => {
+          await signOut();
+          setSignedIn(false);
+          setNeedsNewPassword(false);
+          setPassword("");
+          setNewPassword("");
+        }}
+      />
     );
+  }
+  if (checkingSession) {
+    return null; // Don't show the login form while checking if the user is already signed in
   }
   return (
     <div className="login-page">
@@ -157,7 +167,7 @@ export default function LoginPage() {
             id="email"
             type="email"
             className="field-input"
-            placeholder="you@school.edu.gh"
+            placeholder="you@school.edu"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"
