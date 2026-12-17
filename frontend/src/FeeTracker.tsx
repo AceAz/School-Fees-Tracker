@@ -75,7 +75,7 @@ function loadStudents(): Student[] {
 }
 
 /* ---------- Component ---------- */
-export default function FeeTracker() {
+export default function FeeTracker({ onSignOut }: { onSignOut: () => void }) {
   const [students, setStudents] = useState<Student[]>(loadStudents);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
@@ -138,7 +138,10 @@ export default function FeeTracker() {
       <style>{css}</style>
 
       <header className="ft-head">
-        <h1>School fee tracker</h1>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+          <h1>School fee tracker</h1>
+          <button onClick={onSignOut}>Sign out</button>
+        </div>
         <dl className="ft-totals">
           <div>
             <dt>Billed</dt>
