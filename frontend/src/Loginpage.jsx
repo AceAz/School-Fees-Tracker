@@ -96,6 +96,7 @@ export default function LoginPage() {
       setLoading(false);
     }
   }
+
   if (signedIn) {
     return (
       <FeeTracker 
@@ -115,15 +116,24 @@ export default function LoginPage() {
   return (
     <div className="login-page">
       {/* LEFT PANEL: branding and pitch (hidden on small phones) */}
-      <section className="login-brand">
+      <header className="login-brand">
         <div className="brand-logo">
           <div className="brand-mark">₵</div>
           <div>
             <p className="brand-name">FeeTrack</p>
             <p className="brand-sub">School fees, sorted</p>
           </div>
-        </div>
-
+          <div className="header-actions" />
+            <button className="open-login-btn" onClick={() => setShowLogin(true)}>
+              Sign in
+            </button>
+            <a href="#register" className="signup-btn">
+              Sign up
+            </a>  
+          </div>
+      </header> 
+      
+      <section className="login-brand-side">
         <p className="eyebrow">MoMo and bank payments in one place</p>
         <h1 className="brand-headline">
           Know who has paid. Skip the chasing.
@@ -149,11 +159,13 @@ export default function LoginPage() {
         </div>
       </section>
 
-      {/* RIGHT PANEL: the sign-in form */}
-      <section className="login-form-side">
-        <p className="help-link">
-          Need help? <a href="#support">Contact support</a>
-        </p>
+      {/* The popup */}
+    {showLogin && (
+      <div className="modal-backdrop" onClick={closeLogin}>
+        <div className="modal" onClick={(e) => e.stopPropagation()}>
+          <button className="modal-close" onClick={closeLogin} aria-label="Close">
+            ×
+          </button>
 
         <form className="login-card" onSubmit={handleSubmit} noValidate>
           <p className="eyebrow">Teacher access</p>
@@ -226,10 +238,13 @@ export default function LoginPage() {
 
           {/* Only shows when there is an error */}
           {error && <p className="error-msg">{error}</p>}
-
-          <button type="submit" className="signin-btn" disabled={loading}>
-            {loading ? "Please wait…" : needsNewPassword ? "Set password" : "Sign in"}
-          </button>
+          
+          <div className="btn-row">
+            <button type="submit" className="signin-btn" disabled={loading}>
+              {loading ? "Please wait…" : needsNewPassword ? "Set password" : "Sign in"}
+            </button>
+            <a href="#register" className="signup-btn">Sign up</a>
+          </div>
 
           <p className="card-footer">
             New school? <a href="#register">Request access</a>
