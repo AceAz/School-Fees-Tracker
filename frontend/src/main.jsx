@@ -5,7 +5,6 @@ import './index.css'
 import App from './App.jsx'
 
 import { Amplify } from 'aws-amplify'
-import LoginPage from './Loginpage.jsx'
 
 Amplify.configure({
   Auth: {

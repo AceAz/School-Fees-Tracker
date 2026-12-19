@@ -6,6 +6,7 @@ import FeeTracker from "./FeeTracker"; // Import the FeeTracker component
 
 // Simple email check: something@something.something
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//const [checkingSession, setCheckingSession] = useState(true);
 
 export default function LoginPage() {
   // Form values
@@ -20,13 +21,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
-  const [showLogin, setShowLogin] = useState(false);
 
-
-  function closeLogin() {
-    setShowLogin(false);
-    setError("");
-  }
   // On page load: ask Amplify if someone is already signed in
   useEffect (() => {
     getCurrentUser()
@@ -34,25 +29,6 @@ export default function LoginPage() {
       .catch(() => {})
       .finally(() => setCheckingSession(false));
   }, []);
-
-   // While the popup is open: Escape closes it, and the page behind stops scrolling
-  useEffect(() => {
-    if (!showLogin) return;
-
-    const onKey = (e) => {
-      if (e.key === "Escape") closeLogin();
-    };
-    window.addEventListener("keydown", onKey);
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [showLogin]);
-
   
   // Turns Cognito's error names into messages a teacher understands
   function friendlyError(err) {
@@ -274,10 +250,7 @@ export default function LoginPage() {
             New school? <a href="#register">Request access</a>
           </p>
         </form>
-      {/* </section> */}
-        </div>
-      </div>
-    )}
-  </div>
-);
+      </section>
+    </div>
+  );
 }
