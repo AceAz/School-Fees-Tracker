@@ -24,28 +24,26 @@ body {
   background: var(--page-bg);
 }
 
-/* ===== Page layout: two columns side by side ===== */
+/* ===== Whole page: header on top, pitch below (one column, not two) ===== */
 .login-page {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
   min-height: 100vh;
-}
-
-/* ===== Left panel ===== */
-.login-brand {
-  padding: 64px 72px;
-  background: linear-gradient(160deg, #ffffff 0%, #eaf5ee 55%, #cfe9da 100%);
-  border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  background: linear-gradient(160deg, #ffffff 0%, #eaf5ee 55%, #cfe9da 100%);
+}
+
+/* ===== Header (your <header className="login-brand">) ===== */
+.login-brand {
+  display: flex;
+  align-items: center;
+  padding: 20px 72px;
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 48px;
+  width: 100%;
 }
 
 .brand-mark {
@@ -58,6 +56,7 @@ body {
   font-weight: 700;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 .brand-name {
@@ -68,6 +67,89 @@ body {
 .brand-sub {
   font-size: 14px;
   color: var(--muted);
+}
+
+/* Sign in and Sign up sit together on the right of the header */
+.header-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.open-login-btn {
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.2;
+  color: #ffffff;
+  background: var(--primary);
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.open-login-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* Sign up: outlined green pill, fills in on hover. Works on <a> or <button>. */
+.signup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.2;
+  color: var(--primary);
+  background: transparent;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.signup-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* Inside the popup: Sign in and Sign up share one row, equal width */
+.btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-row .signin-btn,
+.btn-row .signup-btn {
+  flex: 1;
+  width: auto;
+  padding: 13px;
+  font-size: 16px;
+}
+
+.btn-row .signin-btn {
+  border: 1.5px solid var(--primary);
+}
+
+.btn-row .signin-btn:hover {
+  border-color: var(--primary-dark);
+}
+
+/* ===== Pitch section (your <section className="login-brand-side">) ===== */
+.login-brand-side {
+  flex: 1;
+  max-width: 900px;
+  padding: 48px 72px 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
 }
 
 .eyebrow {
@@ -92,7 +174,6 @@ body {
   max-width: 34rem;
 }
 
-/* The row of three small boxes */
 .feature-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -122,55 +203,100 @@ body {
   margin-top: 4px;
 }
 
-/* ===== Right panel ===== */
-.login-form-side {
+/* ===== THE POPUP: pinned to the middle of the screen ===== */
+
+/* Dark layer covering the whole screen; it centers the popup inside it */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(11, 40, 28, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* The white box. margin: auto keeps it centered even when it is tall. */
+.modal {
   position: relative;
-  display: grid;
-  place-items: center;
-  padding: 80px 24px 40px;
-}
-
-.help-link {
-  position: absolute;
-  top: 28px;
-  right: 32px;
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.help-link a {
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-/* The white form card */
-.login-card {
+  margin: auto;
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   background: #ffffff;
-  border: 1px solid var(--border);
   border-radius: 24px;
-  padding: 36px;
-  box-shadow: 0 20px 50px rgba(15, 40, 28, 0.08);
+  box-shadow: 0 24px 60px rgba(5, 25, 15, 0.35);
+  animation: modal-in 0.18s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal {
+    animation: none;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--input-bg);
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.modal-close:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+/* ===== The form inside the popup ===== */
+.login-card {
   display: flex;
   flex-direction: column;
+  padding: 48px 36px 32px; /* extra top room for the close button */
 }
 
 .card-title {
-  font-size: 30px;
-  margin-top: 10px;
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-top: 8px;
 }
 
 .card-text {
   color: var(--muted);
-  line-height: 1.6;
-  margin: 8px 0 24px;
+  line-height: 1.5;
+  margin: 8px 0 28px;
 }
 
 .field-label {
-  font-size: 15px;
-  font-weight: 500;
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 
@@ -179,14 +305,25 @@ body {
 }
 
 .field-input {
+  display: block;
   width: 100%;
   padding: 13px 18px;
   font-size: 16px; /* 16px stops iPhones from zooming in on tap */
   font-family: inherit;
+  color: var(--text);
   background: var(--input-bg);
   border: 1px solid var(--border);
   border-radius: 999px;
   margin-bottom: 18px;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.field-input::placeholder {
+  color: #93a09a;
+}
+
+.field-input:hover {
+  border-color: #c5d0ca;
 }
 
 .field-input:focus {
@@ -199,32 +336,54 @@ body {
 /* Show/Hide button sits inside the password box */
 .password-wrap {
   position: relative;
+  margin-bottom: 18px;
+}
+
+.password-wrap .field-input {
+  margin-bottom: 0;
+  padding-right: 68px; /* keeps typed text clear of the Show/Hide button */
 }
 
 .toggle-password {
   position: absolute;
-  right: 14px;
-  top: 11px;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
   background: none;
   border: none;
+  border-radius: 999px;
   color: var(--primary);
+  font-family: inherit;
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
+}
+
+.toggle-password:hover {
+  background: rgba(15, 122, 74, 0.08);
 }
 
 .forgot-link {
   align-self: flex-end;
   font-size: 14px;
   color: var(--muted);
-  margin-top: -8px;
-  margin-bottom: 20px;
+  text-decoration: none;
+  margin-top: -6px;
+  margin-bottom: 22px;
+}
+
+.forgot-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
 }
 
 .error-msg {
   background: #fdecea;
   color: var(--error);
+  border: 1px solid #f5c6c0;
   font-size: 14px;
+  line-height: 1.5;
   padding: 10px 14px;
   border-radius: 10px;
   margin-bottom: 16px;
@@ -241,6 +400,7 @@ body {
   border: none;
   border-radius: 999px;
   cursor: pointer;
+  transition: background 0.15s;
 }
 
 .signin-btn:hover {
@@ -252,54 +412,82 @@ body {
   cursor: wait;
 }
 
+/* Visible keyboard focus on every button */
+.toggle-password:focus-visible,
+.signin-btn:focus-visible,
+.modal-close:focus-visible,
+.signup-btn:focus-visible,
+.open-login-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .card-footer {
   text-align: center;
   font-size: 14px;
   color: var(--muted);
-  margin-top: 22px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
 
 .card-footer a {
   color: var(--primary);
   font-weight: 600;
+  text-decoration: none;
 }
 
-/* ===== Phones and small tablets: stack the panels ===== */
+.card-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Phones and small tablets ===== */
 @media (max-width: 900px) {
-  .login-page {
-    grid-template-columns: 1fr;
-  }
-
   .login-brand {
-    padding: 32px 24px;
-    border-right: none;
+    padding: 16px 24px;
   }
 
-  .brand-logo {
-    margin-bottom: 8px;
+  .login-brand-side {
+    padding: 32px 24px 64px;
   }
 
   .brand-headline {
     font-size: 36px;
   }
 
-  /* Keep the form close to the top on phones: hide the long pitch */
-  .brand-text,
-  .feature-strip,
-  .login-brand .eyebrow {
-    display: none;
+  .brand-text {
+    font-size: 16px;
   }
 
-  .login-form-side {
-    padding: 8px 16px 40px;
+  .feature {
+    padding: 14px 12px;
   }
+}
 
-  .help-link {
-    position: static;
-    margin-bottom: 16px;
+@media (max-width: 480px) {
+  .modal-backdrop {
+    padding: 12px;
   }
 
   .login-card {
-    padding: 28px 22px;
+    padding: 44px 22px 26px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .open-login-btn,
+  .login-brand .signup-btn {
+    padding: 8px 14px;
+    font-size: 14px;
   }
 }
